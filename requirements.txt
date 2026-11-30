@@ -3,3 +3,8 @@ numpy
 pyarrow
 sqlalchemy
 pymysql
+flask
+rdflib
+sentence-transformers
+transformers
+torch

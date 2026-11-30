@@ -1,0 +1,87 @@
+=== NER LOG ===
+source       model   rule
+label                    
+CRD           2079      0
+DAT           1520      0
+EVT            216      0
+JENIS_HAK        0   1138
+LAN              1      0
+LAW           2953      0
+LEMBAGA          0   2014
+LOKASI        1804   4049
+LUAS             0     44
+MON            372      0
+NILAI_UANG       0    805
+NOR           1091      0
+NO_PUTUSAN       0     76
+OBJEK_TANAH      0   1225
+ORD            609      0
+ORGANISASI    1519      0
+PASAL            0    802
+PERAN            0  12752
+PERSON        7647    849
+PRC              1      0
+PRD           1133      0
+QTY           1283      0
+REG            380      0
+TANGGAL          0   4198
+TIM            194      0
+UU               0    152
+WOA             24      0
+
+=== Top mentions per label ===
+CRD -> {'satu': 1305, 'dua': 150, 'tiga': 71, 'kedua': 31, 'empat': 26}
+DAT -> {'2013': 72, '2009': 54, '2012': 54, '2014': 50, '2011': 42}
+EVT -> {'ajudikasi': 12, 'sidang terbuka': 10, 'rapat permusyawaratan': 9, 'pidana korupsi': 7, 'pidana': 6}
+JENIS_HAK -> {'sertifikat': 336, 'shm': 158, 'sertifikat hak milik': 144, 'akta jual beli': 113, 'sertipikat': 68}
+LAN -> {'indonesia': 1}
+LAW -> {'maha esa': 170, 'surat': 81, 'ketuhanan': 37, 'surat kuasa khusus': 35, 'esa': 30}
+LEMBAGA -> {'pengadilan negeri tersebut': 257, 'pengadilan negeri semarang': 96, 'pengadilan negeri sleman': 69, 'pengadilan negeri sidoarjo': 67, 'pengadilan negeri bandung': 60}
+LOKASI -> {'indonesia': 287, 'kabupaten sidoarjo': 57, 'kota bandung': 33, 'kota cirebon': 32, 'yogyakarta': 31}
+LUAS -> {'6 hektar': 8, '0 602 ha': 3, '3 2 ha': 3, '4 165 meter persegi': 2, '93 500 ha': 2}
+MON -> {'rupiah': 26, 'juta rupiah': 18, 'juta': 11, 'lima puluh juta rupiah': 8, 'ribu': 6}
+NILAI_UANG -> {'rp 50 000 000': 51, 'rp 200 000 000': 45, 'rp 2 000': 38, 'rp 100 000 000': 30, 'rp 1 000 000': 30}
+NOR -> {'ketua': 95, 'panitera': 78, 'kepaniteraan': 39, 'majelis': 36, 'pengadilan': 28}
+NO_PUTUSAN -> {'nomor 29 pdt g 2012 pn sda': 4, 'nomor 24 pid sus 2017 pn pt': 3, 'nomor 1 k pdt 2005': 3, 'nomor 31 pid plw 2012 pty': 2, 'nomor 1103 k pid 2012': 2}
+OBJEK_TANAH -> {'tanah': 997, 'bidang tanah': 70, 'tanah sawah': 70, 'sebidang tanah': 56, 'tanah dan bangunan': 17}
+ORD -> {'pertama': 465, 'kedua': 116, 'ketiga': 17, 'keempat': 6, 'kelima': 2}
+ORGANISASI -> {'ttd': 20, 'tindak': 20, 'pengadilan tipikor': 19, 'ptsl': 17, 'bank bca': 17}
+PASAL -> {'pasal 55 ayat 1': 129, 'pasal 378 kuhp': 94, 'pasal 372 kuhp': 63, 'pasal 64 ayat 1 kuhp': 31, 'pasal 2 ayat 1': 30}
+PERAN -> {'terdakwa': 6009, 'saksi': 3602, 'penuntut umum': 1263, 'hakim anggota': 332, 'hakim ketua': 328}
+PERSON -> {'sdr': 122, 'bin': 31, 'alm': 21, 'kasmiatun': 17, 'karyono': 16}
+PRC -> {'1 satu persen': 1}
+PRD -> {'fotocopy': 49, 'foto': 36, 'kwitansi': 29, 'ktp': 20, 'kayu jati': 17}
+QTY -> {'1 satu tahun': 130, '6 enam bulan': 119, '2 dua tahun': 75, '3 tiga tahun': 38, '2 dua bulan': 33}
+REG -> {'islam': 257, 'agama': 82, 'kristen': 15, 'agama islam': 5, 'indonesia': 5}
+TANGGAL -> {'27 desember 2013': 13, '1 september 2015': 12, '18 januari 2016': 11, '19 januari 2012': 10, '23 oktober 2013': 9}
+TIM -> {'10 00 wib': 25, '09 00 wib': 20, '11 00 wib': 16, '13 00 wib': 13, '08 00 wib': 8}
+UU -> {'undang undang nomor 20 tahun 2001 tentang perubahan atas undang undang': 24, 'undang undang nomor 31 tahun 1999 tentang pemberantasan tindak pidana korupsi': 23, 'uu no 20 tahun 2001': 7, 'undang undang no 31 tahun 1999 tentang pemberantasan tindak pidana korupsi': 6, 'uu nomor 20 tahun 2001': 5}
+WOA -> {'gold dan': 2, 'padi': 2, 'blangko tris': 2, 'margono': 2, 'burung garuda': 2}
+
+=== Sample (1 pertanahan doc) ===
+           section                                       text       label source
+0   kepala_putusan           nomor 52 pid sus 2013 pn tipikor  NO_PUTUSAN   rule
+1   kepala_putusan  maha esa pengadilan tindak pidana korupsi         LAW  model
+2   kepala_putusan                 pengadilan negeri semarang     LEMBAGA   rule
+3   kepala_putusan                                    pertama         ORD  model
+4        identitas           m thoriq sh s sos sp n m kn m si      PERSON  model
+5        identitas                          ogan komering ulu      LOKASI  model
+6        identitas                             2 oktober 1955     TANGGAL   rule
+7        identitas                                  indonesia      LOKASI  model
+8        identitas                                 jl tumpang      LOKASI   rule
+9        identitas                            kelurahan gajah      LOKASI   rule
+10       identitas                                    mungkur      LOKASI  model
+11       identitas                                  kec gajah      LOKASI   rule
+12       identitas                              kota semarang      LOKASI   rule
+13       identitas     ktp perum bukit johor mas blok f no 11      LOKASI  model
+14       identitas                                 kota medan      LOKASI   rule
+15       identitas                                      agama         REG  model
+16       identitas                                      islam         REG  model
+17       identitas                                        pns         NOR  model
+18       identitas                                        bpn     LEMBAGA   rule
+19       identitas                      kantor pertanahan kab     LEMBAGA   rule
+20       identitas                   pendidikan magister s ii  ORGANISASI  model
+21       identitas                      ir wimbo cahyono m si      PERSON  model
+22       identitas                                      wates      LOKASI  model
+23       identitas                                 yogyakarta      LOKASI  model
+24       identitas                              05 april 1956     TANGGAL   rule

@@ -1,0 +1,14 @@
+a,b,same_entity,cosine,merged@0.80
+shm,sertifikat hak milik,True,0.18,False
+hgb,hak guna bangunan,True,0.21,False
+bpn,badan pertanahan nasional,True,0.287,False
+kantor pertanahan,badan pertanahan nasional,True,0.61,False
+sertipikat,sertifikat,True,0.363,False
+sebidang tanah,bidang tanah,True,0.956,True
+tergugat,pihak tergugat,True,0.88,True
+penggugat,para penggugat,True,0.97,True
+obyek sengketa,objek sengketa,True,0.964,True
+shm,hgb,False,0.501,False
+penggugat,tergugat,False,0.966,True
+tanah,bangunan,False,0.554,False
+pengadilan negeri bogor,pengadilan negeri depok,False,0.923,True
