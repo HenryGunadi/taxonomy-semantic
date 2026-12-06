@@ -1,0 +1,10 @@
+local,term,wd_candidates,dbp_candidates,chosen_wd,chosen_dbp
+Lembaga_badan_pertanahan_nasional,Badan Pertanahan Nasional,Q4121194 | Badan Pertanahan Nasional,,Q4121194,
+Lembaga_mahkamah_agung,Mahkamah Agung,Q4200557 | Mahkamah Agung Republik Indonesia,,Q4200557,
+Lokasi_jakarta,Jakarta,Q3630 | Jakarta | ibu kota dan provinsi di Pulau Jawa,,Q3630,
+Lokasi_jakarta_selatan,Jakarta Selatan,Q10114 | Jakarta Selatan | kota di Provinsi Jakarta,,Q10114,
+Lokasi_kota_bandung,Kota Bandung,Q10389 | Bandung | kota di Provinsi Jawa Barat,,Q10389,
+Lokasi_kabupaten_bandung,Kabupaten Bandung,,,,
+JenisHak_hak_guna_bangunan,Hak Guna Bangunan,,,,
+JenisHak_hak_pakai,Hak Pakai,Q160474 | Hak pakai hasil (usufruct - not the same),,,
+JenisHak_hak_tanggungan,Hak Tanggungan,Q12485080 | Hak tanggungan | no description,,,

@@ -8,3 +8,4 @@ rdflib
 sentence-transformers
 transformers
 torch
+requests

@@ -1,0 +1,10 @@
+@prefix abox: <http://example.org/abox/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix dbr: <http://dbpedia.org/resource/> .
+
+abox:Lembaga_badan_pertanahan_nasional owl:sameAs wd:Q4121194 .
+abox:Lembaga_mahkamah_agung owl:sameAs wd:Q4200557 .
+abox:Lokasi_jakarta owl:sameAs wd:Q3630 .
+abox:Lokasi_jakarta_selatan owl:sameAs wd:Q10114 .
+abox:Lokasi_kota_bandung owl:sameAs wd:Q10389 .
