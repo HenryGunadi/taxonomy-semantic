@@ -1,0 +1,52 @@
+PAKET TAHAP 4 — SWRL DI PROTÉGÉ
+
+FILE UTAMA:
+- ontology_tahap4_demo.ttl: T-Box, lima aturan SWRL dalam format RDF, dan
+  individu data uji dalam satu ontology. Buka file ini langsung di Protégé.
+- swrl_rules.txt: bentuk teks aturan untuk referensi/presentasi.
+- data_uji_swrl.ttl: data uji terpisah jika ingin menggabungkannya dengan
+  ontology_tbox.ttl secara manual.
+- queries_verifikasi.rq: tujuh query SPARQL untuk memeriksa hasil.
+- ontology_tbox.ttl dan data_abox.ttl: sumber T-Box dan A-Box asli; tidak
+  ditimpa atau dimodifikasi oleh demo ini.
+
+LANGKAH DEMO DI PROTÉGÉ:
+1. Buka ontology_tahap4_demo.ttl. File ini sudah memuat skema, aturan SWRL,
+   dan data demo; tidak perlu membuat ulang aturan atau memuat data uji lagi.
+2. Aktifkan SWRLTab jika belum tampil (Window > Tabs > SWRLTab). Pastikan lima
+   aturan berlabel Rule 1 sampai Rule 5 tampil di daftar aturan.
+3. Jalankan aturan menggunakan SWRL rule engine yang kompatibel dengan versi
+   Protégé, misalnya engine melalui SWRLAPI/SWRLTab. Jika plugin tidak ada,
+   pasang versi plugin yang sesuai dengan instalasi Protégé terlebih dahulu.
+4. Jalankan OWL reasoner yang kompatibel untuk melihat inferred types. Periksa:
+   Uji_Perkara_A  -> PerkaraPertanahan
+   Uji_Pasal_C    -> PasalPertanahan
+   Uji_Putusan_B  -> PutusanPertanahan
+   Uji_Putusan_D  -> PutusanPertanahan
+5. Untuk kueri verifikasi, jalankan setiap blok SELECT pada
+   queries_verifikasi.rq di SPARQL query tab/plugin yang tersedia. Jangan
+   jalankan label aturan seperti "Rule 1 - Perkara dari jenis sengketa" sebagai
+   nama query SQWRL: label tersebut adalah nama aturan SWRL, bukan query SQWRL
+   yang terdaftar. Jika query hanya membaca asserted triples, gunakan tampilan
+   inferred types di Protégé untuk memverifikasi.
+6. Simpan hasil sebagai file baru, misalnya ontology_tahap4_hasil.owl. Jangan
+   menimpa file T-Box atau A-Box asli.
+
+CATATAN KOMPATIBILITAS:
+- Dukungan eksekusi SWRL berbeda antarversi Protégé dan plugin. SWRLTab untuk
+  mengedit aturan saja tidak berarti aturan sudah dijalankan.
+- Pesan `error running SQWRL queries: invalid query name ...` muncul jika nama
+  aturan SWRL diperlakukan sebagai nama query SQWRL yang tidak terdaftar.
+  Jalankan aturan melalui SWRL rule engine pada langkah 3; untuk memeriksa
+  hasilnya, gunakan query SPARQL dari `queries_verifikasi.rq` pada langkah 5.
+- HermiT adalah OWL reasoner dan tidak mengeksekusi aturan SWRL. Pilih SWRL
+  rule engine yang kompatibel; jangan melaporkan inferensi SWRL sebelum hasil
+  inferred type terlihat.
+- ontology_tbox.ttl sudah memiliki class expressions OWL yang dapat
+  menyimpulkan beberapa kelas yang sama. File demo tetap menyertakan lima
+  aturan SWRL eksplisit agar mekanisme aturan yang diminta dapat diuji.
+- Data demo tidak menggantikan A-Box dataset asli. Untuk mencoba dataset asli,
+  buka ontology_tbox.ttl lalu gabungkan data_abox.ttl. Properti memutusPerkara
+  dan merujukPasal mungkin belum terisi pada dataset tersebut, sehingga aturan
+  yang memerlukan relasi itu bisa tidak menghasilkan individu.
+- Prefix ontology adalah ex: <http://example.org/hukumtanah#>.

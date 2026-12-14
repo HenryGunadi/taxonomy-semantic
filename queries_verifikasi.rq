@@ -1,0 +1,39 @@
+# Jalankan terhadap ontology setelah SWRL Rules dieksekusi/reasoner aktif.
+# Prefix umum
+PREFIX ex: <http://example.org/hukumtanah#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# Q1. Perkara yang disimpulkan sebagai PerkaraPertanahan
+SELECT DISTINCT ?perkara WHERE { ?perkara rdf:type ex:PerkaraPertanahan . }
+
+# Q2. Putusan yang disimpulkan sebagai PutusanPertanahan
+SELECT DISTINCT ?putusan WHERE { ?putusan rdf:type ex:PutusanPertanahan . }
+
+# Q3. Pasal yang disimpulkan sebagai PasalPertanahan
+SELECT DISTINCT ?pasal WHERE { ?pasal rdf:type ex:PasalPertanahan . }
+
+# Q4. Bukti jalur inferensi perkara dari jenis sengketa
+SELECT ?perkara ?sengketa WHERE {
+  ?perkara ex:berjenisSengketa ?sengketa .
+  ?perkara rdf:type ex:PerkaraPertanahan .
+}
+
+# Q5. Bukti jalur inferensi perkara dari objek tanah
+SELECT ?perkara ?objek WHERE {
+  ?perkara ex:objekSengketa ?objek .
+  ?perkara rdf:type ex:PerkaraPertanahan .
+}
+
+# Q6. Bukti jalur inferensi putusan melalui perkara
+SELECT ?putusan ?perkara WHERE {
+  ?putusan ex:memutusPerkara ?perkara .
+  ?perkara rdf:type ex:PerkaraPertanahan .
+  ?putusan rdf:type ex:PutusanPertanahan .
+}
+
+# Q7. Bukti jalur inferensi putusan melalui pasal
+SELECT ?putusan ?pasal WHERE {
+  ?putusan ex:merujukPasal ?pasal .
+  ?pasal rdf:type ex:PasalPertanahan .
+  ?putusan rdf:type ex:PutusanPertanahan .
+}

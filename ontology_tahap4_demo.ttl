@@ -1,0 +1,1001 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/hukumtanah#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/hukumtanah> a owl:Ontology ;
+    dcterms:description "Skema ontologi terpusat (T-Box) untuk topik nomor 04 proyek SDG Web Semantik (Goal 16: Perdamaian, Keadilan, dan Kelembagaan Tangguh). Sumber A-Box utama: dataset putusan Mahkamah Agung RI (ID_Supreme_Court_Parquet) dan regulasi pertanahan."@id ;
+    dcterms:title "T-Box Asisten AI Bantuan Hukum Pertanahan dan Putusan Pengadilan"@id ;
+    owl:versionInfo "1.1" .
+
+ex:BagianAmarPutusan a owl:Class ;
+    rdfs:label "Bagian Amar Putusan"@id ;
+    ex:search_terms "amar putusan",
+        "mengadili",
+        "menjatuhkan pidana",
+        "menyatakan" ;
+    rdfs:comment "Tag dataset: amar_putusan."@id ;
+    rdfs:subClassOf ex:BagianPutusan .
+
+ex:BagianFakta a owl:Class ;
+    rdfs:label "Bagian Fakta"@id ;
+    ex:search_terms "barang bukti",
+        "fakta persidangan",
+        "keterangan saksi" ;
+    rdfs:comment "Tag dataset: fakta."@id ;
+    rdfs:subClassOf ex:BagianPutusan .
+
+ex:BagianFaktaHukum a owl:Class ;
+    rdfs:label "Bagian Fakta Hukum"@id ;
+    ex:search_terms "fakta hukum",
+        "fakta-fakta hukum" ;
+    rdfs:comment "Tag dataset: fakta_hukum."@id ;
+    rdfs:subClassOf ex:BagianPutusan .
+
+ex:BagianIdentitas a owl:Class ;
+    rdfs:label "Bagian Identitas"@id ;
+    ex:search_terms "identitas terdakwa",
+        "nama lengkap",
+        "pekerjaan",
+        "tempat lahir" ;
+    rdfs:comment "Tag dataset: identitas."@id ;
+    rdfs:subClassOf ex:BagianPutusan .
+
+ex:BagianKepalaPutusan a owl:Class ;
+    rdfs:label "Bagian Kepala Putusan"@id ;
+    ex:search_terms "demi keadilan berdasarkan ketuhanan yang maha esa",
+        "kepala putusan",
+        "nomor putusan" ;
+    rdfs:comment "Tag dataset: kepala_putusan."@id ;
+    rdfs:subClassOf ex:BagianPutusan .
+
+ex:BagianPenutup a owl:Class ;
+    rdfs:label "Bagian Penutup"@id ;
+    ex:search_terms "demikianlah diputuskan",
+        "musyawarah majelis hakim",
+        "penutup" ;
+    rdfs:comment "Tag dataset: penutup."@id ;
+    rdfs:subClassOf ex:BagianPutusan .
+
+ex:BagianPertimbanganHukum a owl:Class ;
+    rdfs:label "Bagian Pertimbangan Hukum"@id ;
+    ex:search_terms "majelis hakim berpendapat",
+        "menimbang",
+        "pertimbangan hukum" ;
+    rdfs:comment "Tag dataset: pertimbangan_hukum."@id ;
+    rdfs:subClassOf ex:BagianPutusan .
+
+ex:BagianRiwayatDakwaan a owl:Class ;
+    rdfs:label "Bagian Riwayat Dakwaan"@id ;
+    ex:search_terms "dakwaan jaksa",
+        "didakwa",
+        "surat dakwaan" ;
+    rdfs:comment "Tag dataset: riwayat_dakwaan."@id ;
+    rdfs:subClassOf ex:BagianPutusan .
+
+ex:BagianRiwayatPenahanan a owl:Class ;
+    rdfs:label "Bagian Riwayat Penahanan"@id ;
+    ex:search_terms "ditahan",
+        "penahanan",
+        "penangkapan" ;
+    rdfs:comment "Tag dataset: riwayat_penahanan."@id ;
+    rdfs:subClassOf ex:BagianPutusan .
+
+ex:BagianRiwayatPerkara a owl:Class ;
+    rdfs:label "Bagian Riwayat Perkara"@id ;
+    ex:search_terms "duduk perkara",
+        "jalannya persidangan",
+        "riwayat perkara" ;
+    rdfs:comment "Tag dataset: riwayat_perkara."@id ;
+    rdfs:subClassOf ex:BagianPutusan .
+
+ex:BagianRiwayatTuntutan a owl:Class ;
+    rdfs:label "Bagian Riwayat Tuntutan"@id ;
+    ex:search_terms "menuntut",
+        "surat tuntutan",
+        "tuntutan jaksa" ;
+    rdfs:comment "Tag dataset: riwayat_tuntutan."@id ;
+    rdfs:subClassOf ex:BagianPutusan .
+
+ex:Kejaksaan a owl:Class ;
+    rdfs:label "Kejaksaan"@id ;
+    ex:search_terms "kejaksaan",
+        "kejaksaan negeri",
+        "kejari",
+        "kejati" ;
+    rdfs:subClassOf ex:Lembaga .
+
+ex:PemalsuanDokumenTanah a owl:Class ;
+    rdfs:label "Pemalsuan Dokumen Tanah"@id ;
+    ex:search_terms "mafia tanah",
+        "pemalsuan sertifikat",
+        "pemalsuan surat tanah",
+        "surat palsu tanah" ;
+    rdfs:subClassOf ex:JenisSengketaTanah .
+
+ex:PenyerobotanTanah a owl:Class ;
+    rdfs:label "Penyerobotan Tanah"@id ;
+    ex:search_terms "menduduki tanah tanpa hak",
+        "pemakaian tanah tanpa izin",
+        "penyerobotan tanah",
+        "serobot tanah" ;
+    rdfs:subClassOf ex:JenisSengketaTanah .
+
+ex:PeraturanMenteri a owl:Class ;
+    rdfs:label "Peraturan Menteri"@id ;
+    ex:search_terms "peraturan menteri",
+        "permen",
+        "permen atr/bpn" ;
+    rdfs:subClassOf ex:PeraturanPerundangan .
+
+ex:PeraturanPemerintah a owl:Class ;
+    rdfs:label "Peraturan Pemerintah"@id ;
+    ex:search_terms "peraturan pemerintah",
+        "pp" ;
+    rdfs:subClassOf ex:PeraturanPerundangan .
+
+ex:SengketaBatasTanah a owl:Class ;
+    rdfs:label "Sengketa Batas Tanah"@id ;
+    ex:search_terms "batas bidang tanah",
+        "batas tanah",
+        "patok tanah",
+        "sengketa batas" ;
+    rdfs:subClassOf ex:JenisSengketaTanah .
+
+ex:SengketaJualBeliTanah a owl:Class ;
+    rdfs:label "Sengketa Jual Beli Tanah"@id ;
+    ex:search_terms "ajb",
+        "akta jual beli",
+        "jual beli tanah",
+        "wanprestasi jual beli tanah" ;
+    rdfs:subClassOf ex:JenisSengketaTanah .
+
+ex:SengketaPengadaanTanah a owl:Class ;
+    rdfs:label "Sengketa Pengadaan Tanah"@id ;
+    ex:search_terms "ganti rugi tanah",
+        "pembebasan lahan",
+        "pengadaan tanah",
+        "tanah untuk kepentingan umum" ;
+    rdfs:subClassOf ex:JenisSengketaTanah .
+
+ex:SengketaWarisTanah a owl:Class ;
+    rdfs:label "Sengketa Waris Tanah"@id ;
+    ex:search_terms "ahli waris tanah",
+        "harta peninggalan",
+        "sengketa waris",
+        "tanah warisan" ;
+    rdfs:subClassOf ex:JenisSengketaTanah .
+
+ex:SertifikatGanda a owl:Class ;
+    rdfs:label "Sertifikat Ganda"@id ;
+    ex:search_terms "overlapping sertifikat",
+        "sertifikat ganda",
+        "sertipikat ganda",
+        "tumpang tindih sertifikat" ;
+    rdfs:subClassOf ex:JenisSengketaTanah .
+
+ex:Uji_Putusan_B a ex:Putusan,
+        owl:NamedIndividual ;
+    ex:memutusPerkara ex:Uji_Perkara_A .
+
+ex:Uji_Putusan_D a ex:Putusan,
+        owl:NamedIndividual ;
+    ex:merujukPasal ex:Uji_Pasal_C .
+
+ex:UndangUndang a owl:Class ;
+    rdfs:label "Undang-Undang"@id ;
+    ex:search_terms "undang undang",
+        "undang-undang",
+        "uu" ;
+    rdfs:subClassOf ex:PeraturanPerundangan .
+
+ex:bagianDariWilayah a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "bagian dari wilayah"@id ;
+    rdfs:comment "Hubungan kabupaten/kota ke provinsi (transitif)."@id ;
+    rdfs:domain ex:Wilayah ;
+    rdfs:range ex:Wilayah .
+
+ex:beranggotakanHakim a owl:ObjectProperty ;
+    rdfs:label "beranggotakan hakim"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:HakimAnggota ;
+    rdfs:subPropertyOf ex:diperiksaOleh .
+
+ex:berkedudukanDi a owl:ObjectProperty ;
+    rdfs:label "berkedudukan di"@id ;
+    rdfs:domain ex:Pengadilan ;
+    rdfs:range ex:Wilayah ;
+    rdfs:subPropertyOf ex:berlokasiDi .
+
+ex:bersaksiDalam a owl:ObjectProperty ;
+    rdfs:label "bersaksi dalam"@id ;
+    rdfs:domain ex:Saksi ;
+    rdfs:range ex:Putusan .
+
+ex:berstatusHak a owl:ObjectProperty ;
+    rdfs:label "berstatus hak"@id ;
+    rdfs:domain ex:ObjekTanah ;
+    rdfs:range ex:HakAtasTanah .
+
+ex:dibuktikanDengan a owl:ObjectProperty ;
+    rdfs:label "dibuktikan dengan"@id ;
+    rdfs:domain ex:ObjekTanah ;
+    rdfs:range ex:SertifikatTanah .
+
+ex:dicatatOleh a owl:ObjectProperty ;
+    rdfs:label "dicatat oleh"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:Panitera .
+
+ex:didampingiOleh a owl:ObjectProperty ;
+    rdfs:label "didampingi oleh"@id ;
+    rdfs:domain ex:PihakBerperkara ;
+    rdfs:range ex:PenasihatHukum .
+
+ex:diketuaiOleh a owl:ObjectProperty ;
+    rdfs:label "diketuai oleh"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:HakimKetua ;
+    rdfs:subPropertyOf ex:diperiksaOleh .
+
+ex:dimilikiOleh a owl:ObjectProperty ;
+    rdfs:label "dimiliki oleh"@id ;
+    rdfs:domain ex:ObjekTanah ;
+    rdfs:range ex:Orang .
+
+ex:diputusOleh a owl:ObjectProperty ;
+    rdfs:label "diputus oleh"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:Pengadilan ;
+    owl:inverseOf ex:memutus .
+
+ex:diterbitkanOleh a owl:ObjectProperty ;
+    rdfs:label "diterbitkan oleh"@id ;
+    rdfs:domain ex:SertifikatTanah ;
+    rdfs:range ex:LembagaPertanahan .
+
+ex:dituntutOleh a owl:ObjectProperty ;
+    rdfs:label "dituntut oleh"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:Jaksa .
+
+ex:idDokumen a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id dokumen"@id ;
+    rdfs:comment "ID unik putusan pada dataset (kolom id, 32 karakter)."@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range xsd:string .
+
+ex:judulPeraturan a owl:DatatypeProperty ;
+    rdfs:label "judul peraturan"@id ;
+    rdfs:domain ex:PeraturanPerundangan ;
+    rdfs:range xsd:string .
+
+ex:klasifikasi a owl:DatatypeProperty ;
+    rdfs:label "klasifikasi"@id ;
+    rdfs:comment "Nilai mentah kolom klasifikasi dataset (misal pidana-umum, pidana-khusus)."@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range xsd:string .
+
+ex:luasTanah a owl:DatatypeProperty ;
+    rdfs:label "luas tanah (m2)"@id ;
+    rdfs:domain ex:ObjekTanah ;
+    rdfs:range xsd:decimal .
+
+ex:melibatkanPenggugat a owl:ObjectProperty ;
+    rdfs:label "melibatkan penggugat"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:Penggugat ;
+    rdfs:subPropertyOf ex:melibatkanPihak .
+
+ex:melibatkanTergugat a owl:ObjectProperty ;
+    rdfs:label "melibatkan tergugat"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:Tergugat ;
+    rdfs:subPropertyOf ex:melibatkanPihak .
+
+ex:mempertimbangkanPasal a owl:ObjectProperty ;
+    rdfs:label "mempertimbangkan pasal"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:Pasal ;
+    rdfs:subPropertyOf ex:merujukPasal .
+
+ex:memuatBagian a owl:ObjectProperty ;
+    rdfs:label "memuat bagian"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:BagianPutusan ;
+    owl:inverseOf ex:bagianDari .
+
+ex:mendakwaPasal a owl:ObjectProperty ;
+    rdfs:label "mendakwa dengan pasal"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:Pasal ;
+    rdfs:subPropertyOf ex:merujukPasal .
+
+ex:mengadiliTerdakwa a owl:ObjectProperty ;
+    rdfs:label "mengadili terdakwa"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:Terdakwa ;
+    rdfs:subPropertyOf ex:melibatkanPihak .
+
+ex:menuntutPasal a owl:ObjectProperty ;
+    rdfs:label "menuntut dengan pasal"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:Pasal ;
+    rdfs:subPropertyOf ex:merujukPasal .
+
+ex:namaLembaga a owl:DatatypeProperty ;
+    rdfs:label "nama lembaga"@id ;
+    rdfs:domain ex:Lembaga ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf ex:nama .
+
+ex:namaOrang a owl:DatatypeProperty ;
+    rdfs:label "nama orang"@id ;
+    rdfs:domain ex:Orang ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf ex:nama .
+
+ex:namaWilayah a owl:DatatypeProperty ;
+    rdfs:label "nama wilayah"@id ;
+    rdfs:domain ex:Wilayah ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf ex:nama .
+
+ex:nomorPasal a owl:DatatypeProperty ;
+    rdfs:label "nomor pasal"@id ;
+    rdfs:domain ex:Pasal ;
+    rdfs:range xsd:string .
+
+ex:nomorPeraturan a owl:DatatypeProperty ;
+    rdfs:label "nomor peraturan"@id ;
+    rdfs:domain ex:PeraturanPerundangan ;
+    rdfs:range xsd:string .
+
+ex:nomorPutusan a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "nomor putusan"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range xsd:string .
+
+ex:nomorSertifikat a owl:DatatypeProperty ;
+    rdfs:label "nomor sertifikat"@id ;
+    rdfs:domain ex:SertifikatTanah ;
+    rdfs:range xsd:string .
+
+ex:pidanaDenda a owl:DatatypeProperty ;
+    rdfs:label "pidana denda (rupiah)"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range xsd:decimal .
+
+ex:pidanaPenjaraBulan a owl:DatatypeProperty ;
+    rdfs:label "pidana penjara (bulan)"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range xsd:nonNegativeInteger .
+
+ex:putusanSebelumnya a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "putusan sebelumnya"@id ;
+    rdfs:comment "Putusan tingkat di bawahnya pada perkara yang sama (banding terhadap tingkat pertama, kasasi terhadap banding). Transitif."@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:Putusan ;
+    owl:inverseOf ex:putusanLanjutan .
+
+ex:search_terms a owl:DatatypeProperty ;
+    rdfs:label "search_terms"@id ;
+    rdfs:comment "Daftar kata/frasa sinonim yang dipakai untuk memetakan teks mentah ke kelas atau konsep T-Box. Satu nilai literal per sinonim."@id ;
+    rdfs:range xsd:string .
+
+ex:subKlasifikasi a owl:DatatypeProperty ;
+    rdfs:label "sub klasifikasi"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range xsd:string .
+
+ex:tagBagian a owl:DatatypeProperty ;
+    rdfs:label "tag bagian"@id ;
+    rdfs:comment "Nama tag asli bagian pada dataset, misal kepala_putusan atau amar_putusan."@id ;
+    rdfs:domain ex:BagianPutusan ;
+    rdfs:range xsd:string .
+
+ex:tahunPeraturan a owl:DatatypeProperty ;
+    rdfs:label "tahun peraturan"@id ;
+    rdfs:domain ex:PeraturanPerundangan ;
+    rdfs:range xsd:gYear .
+
+ex:tahunPutusan a owl:DatatypeProperty ;
+    rdfs:label "tahun putusan"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range xsd:gYear .
+
+ex:tanggalPutusan a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "tanggal putusan"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range xsd:date .
+
+ex:teks a owl:DatatypeProperty ;
+    rdfs:label "teks"@id ;
+    rdfs:comment "Isi teks bagian putusan (sumber embedding SBERT pada Tahap 5)."@id ;
+    rdfs:domain ex:BagianPutusan ;
+    rdfs:range xsd:string .
+
+ex:terletakDi a owl:ObjectProperty ;
+    rdfs:label "terletak di"@id ;
+    rdfs:domain ex:ObjekTanah ;
+    rdfs:range ex:Wilayah ;
+    rdfs:subPropertyOf ex:berlokasiDi .
+
+dcterms:description a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+ex:HakGunaBangunan a owl:Class ;
+    rdfs:label "Hak Guna Bangunan"@id ;
+    ex:search_terms "hak guna bangunan",
+        "hgb",
+        "shgb" ;
+    rdfs:subClassOf ex:HakAtasTanah .
+
+ex:HakGunaUsaha a owl:Class ;
+    rdfs:label "Hak Guna Usaha"@id ;
+    ex:search_terms "hak guna usaha",
+        "hgu" ;
+    rdfs:subClassOf ex:HakAtasTanah .
+
+ex:HakMilik a owl:Class ;
+    rdfs:label "Hak Milik"@id ;
+    ex:search_terms "hak milik",
+        "sertifikat hak milik",
+        "shm" ;
+    rdfs:subClassOf ex:HakAtasTanah .
+
+ex:HakPakai a owl:Class ;
+    rdfs:label "Hak Pakai"@id ;
+    ex:search_terms "hak pakai" ;
+    rdfs:subClassOf ex:HakAtasTanah .
+
+ex:HakPengelolaan a owl:Class ;
+    rdfs:label "Hak Pengelolaan"@id ;
+    ex:search_terms "hak pengelolaan",
+        "hpl" ;
+    rdfs:subClassOf ex:HakAtasTanah .
+
+ex:HakimAnggota a owl:Class ;
+    rdfs:label "Hakim Anggota"@id ;
+    ex:search_terms "anggota majelis",
+        "hakim anggota" ;
+    rdfs:subClassOf ex:Hakim .
+
+ex:HakimKetua a owl:Class ;
+    rdfs:label "Hakim Ketua"@id ;
+    ex:search_terms "hakim ketua",
+        "ketua majelis" ;
+    rdfs:subClassOf ex:Hakim .
+
+ex:Jaksa a owl:Class ;
+    rdfs:label "Jaksa"@id ;
+    ex:search_terms "jaksa",
+        "jaksa penuntut umum",
+        "jpu",
+        "penuntut umum" ;
+    rdfs:subClassOf ex:PenegakHukum .
+
+ex:KabupatenKota a owl:Class ;
+    rdfs:label "Kabupaten/Kota"@id ;
+    ex:search_terms "kab.",
+        "kabupaten",
+        "kota" ;
+    rdfs:subClassOf ex:Wilayah .
+
+ex:LembagaPertanahan a owl:Class ;
+    rdfs:label "Lembaga Pertanahan"@id ;
+    ex:search_terms "atr/bpn",
+        "badan pertanahan nasional",
+        "bpn",
+        "kantor pertanahan",
+        "kementerian atr" ;
+    rdfs:comment "Kementerian ATR/BPN beserta Kantor Pertanahan yang menerbitkan dan mendaftarkan hak atas tanah."@id ;
+    rdfs:subClassOf ex:Lembaga .
+
+ex:MahkamahAgung a owl:Class ;
+    rdfs:label "Mahkamah Agung"@id ;
+    ex:search_terms "kasasi",
+        "ma",
+        "ma ri",
+        "mahkamah agung",
+        "tingkat kasasi" ;
+    rdfs:subClassOf ex:Pengadilan .
+
+ex:Panitera a owl:Class ;
+    rdfs:label "Panitera"@id ;
+    ex:search_terms "panitera",
+        "panitera pengganti" ;
+    rdfs:subClassOf ex:PenegakHukum .
+
+ex:PenasihatHukum a owl:Class ;
+    rdfs:label "Penasihat Hukum"@id ;
+    ex:search_terms "advokat",
+        "kuasa hukum",
+        "penasihat hukum",
+        "pengacara" ;
+    rdfs:subClassOf ex:PenegakHukum .
+
+ex:PengadilanNegeri a owl:Class ;
+    rdfs:label "Pengadilan Negeri"@id ;
+    ex:search_terms "pengadilan negeri",
+        "pengadilan tingkat pertama",
+        "pn" ;
+    rdfs:subClassOf ex:Pengadilan .
+
+ex:PengadilanTinggi a owl:Class ;
+    rdfs:label "Pengadilan Tinggi"@id ;
+    ex:search_terms "banding",
+        "pengadilan tinggi",
+        "pt",
+        "tingkat banding" ;
+    rdfs:subClassOf ex:Pengadilan .
+
+ex:Penggugat a owl:Class ;
+    rdfs:label "Penggugat"@id ;
+    ex:search_terms "para penggugat",
+        "penggugat" ;
+    rdfs:subClassOf ex:PihakBerperkara .
+
+ex:PerkaraPerdata a owl:Class ;
+    rdfs:label "Perkara Perdata"@id ;
+    rdfs:subClassOf ex:Perkara .
+
+ex:PerkaraPidana a owl:Class ;
+    rdfs:label "Perkara Pidana"@id ;
+    rdfs:subClassOf ex:Perkara .
+
+ex:PerkaraTUN a owl:Class ;
+    rdfs:label "Perkara Tata Usaha Negara"@id ;
+    rdfs:subClassOf ex:Perkara .
+
+ex:Provinsi a owl:Class ;
+    rdfs:label "Provinsi"@id ;
+    ex:search_terms "prov.",
+        "provinsi" ;
+    rdfs:subClassOf ex:Wilayah .
+
+ex:PutusanPerdata a owl:Class ;
+    rdfs:label "Putusan Perdata"@id ;
+    ex:search_terms "gugatan perdata",
+        "perkara perdata",
+        "putusan perdata" ;
+    rdfs:comment "Perluasan skema: sengketa tanah pada umumnya perkara perdata. Belum ada datanya di dataset utama."@id ;
+    rdfs:subClassOf ex:Putusan .
+
+ex:PutusanPidanaKhusus a owl:Class ;
+    rdfs:label "Putusan Pidana Khusus"@id ;
+    ex:search_terms "pid sus",
+        "pid.sus",
+        "pidana khusus" ;
+    rdfs:comment "Padanan nilai klasifikasi 'pidana-khusus' pada dataset."@id ;
+    rdfs:subClassOf ex:PutusanPidana .
+
+ex:PutusanPidanaUmum a owl:Class ;
+    rdfs:label "Putusan Pidana Umum"@id ;
+    ex:search_terms "pid b",
+        "pid.b",
+        "pidana umum" ;
+    rdfs:comment "Padanan nilai klasifikasi 'pidana-umum' pada dataset."@id ;
+    rdfs:subClassOf ex:PutusanPidana .
+
+ex:PutusanTataUsahaNegara a owl:Class ;
+    rdfs:label "Putusan Tata Usaha Negara"@id ;
+    ex:search_terms "gugatan tun",
+        "putusan ptun",
+        "tata usaha negara" ;
+    rdfs:comment "Perluasan skema: sengketa keputusan pejabat (misal pembatalan sertifikat). Belum ada datanya di dataset utama."@id ;
+    rdfs:subClassOf ex:Putusan .
+
+ex:Saksi a owl:Class ;
+    rdfs:label "Saksi"@id ;
+    ex:search_terms "keterangan saksi",
+        "saksi",
+        "saksi korban" ;
+    rdfs:subClassOf ex:Orang .
+
+ex:SengketaKepemilikanTanah a owl:Class ;
+    rdfs:label "Sengketa Kepemilikan Tanah"@id ;
+    ex:search_terms "hak atas tanah",
+        "klaim kepemilikan tanah",
+        "sengketa kepemilikan",
+        "siapa pemilik tanah" ;
+    rdfs:subClassOf ex:JenisSengketaTanah .
+
+ex:Terdakwa a owl:Class ;
+    rdfs:label "Terdakwa"@id ;
+    ex:search_terms "para terdakwa",
+        "pelaku",
+        "terdakwa" ;
+    rdfs:subClassOf ex:PihakBerperkara .
+
+ex:Tergugat a owl:Class ;
+    rdfs:label "Tergugat"@id ;
+    ex:search_terms "para tergugat",
+        "tergugat" ;
+    rdfs:subClassOf ex:PihakBerperkara .
+
+ex:Uji_Objek_Tanah_A a ex:ObjekTanah,
+        owl:NamedIndividual .
+
+ex:Uji_Pasal_C a ex:Pasal,
+        owl:NamedIndividual ;
+    ex:terdapatDalam ex:Uji_Peraturan_Pertanahan .
+
+ex:Uji_Peraturan_Pertanahan a ex:PeraturanPertanahan,
+        owl:NamedIndividual .
+
+ex:Uji_Perkara_A a ex:Perkara,
+        owl:NamedIndividual ;
+    ex:berjenisSengketa ex:Uji_Sengketa_Kepemilikan ;
+    ex:objekSengketa ex:Uji_Objek_Tanah_A .
+
+ex:Uji_Sengketa_Kepemilikan a ex:SengketaKepemilikanTanah,
+        owl:NamedIndividual .
+
+ex:bagianDari a owl:ObjectProperty ;
+    rdfs:label "bagian dari"@id ;
+    rdfs:domain ex:BagianPutusan ;
+    rdfs:range ex:Putusan .
+
+ex:memuatPasal a owl:ObjectProperty ;
+    rdfs:label "memuat pasal"@id ;
+    rdfs:domain ex:PeraturanPerundangan ;
+    rdfs:range ex:Pasal .
+
+ex:memutus a owl:ObjectProperty ;
+    rdfs:label "memutus"@id ;
+    rdfs:domain ex:Pengadilan ;
+    rdfs:range ex:Putusan .
+
+ex:putusanLanjutan a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "putusan lanjutan"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:Putusan .
+
+ex:berjenisSengketa a owl:ObjectProperty ;
+    rdfs:label "berjenis sengketa"@id ;
+    rdfs:domain ex:Perkara ;
+    rdfs:range ex:JenisSengketaTanah .
+
+ex:berlokasiDi a owl:ObjectProperty ;
+    rdfs:label "berlokasi di"@id ;
+    rdfs:range ex:Wilayah .
+
+ex:diperiksaOleh a owl:ObjectProperty ;
+    rdfs:label "diperiksa oleh"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:Hakim .
+
+ex:memutusPerkara a owl:ObjectProperty ;
+    rdfs:label "memutus perkara"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:Perkara .
+
+ex:objekSengketa a owl:ObjectProperty ;
+    rdfs:label "objek sengketa"@id ;
+    rdfs:domain ex:Perkara ;
+    rdfs:range ex:ObjekTanah .
+
+ex:terdapatDalam a owl:ObjectProperty ;
+    rdfs:label "terdapat dalam"@id ;
+    rdfs:domain ex:Pasal ;
+    rdfs:range ex:PeraturanPerundangan ;
+    owl:inverseOf ex:memuatPasal .
+
+<urn:swrl:var#o> a swrl:Variable .
+
+<urn:swrl:var#r> a swrl:Variable .
+
+<urn:swrl:var#s> a swrl:Variable .
+
+ex:Hakim a owl:Class ;
+    rdfs:label "Hakim"@id ;
+    ex:search_terms "hakim",
+        "majelis",
+        "majelis hakim" ;
+    rdfs:subClassOf ex:PenegakHukum .
+
+ex:PeraturanPertanahan a owl:Class ;
+    rdfs:label "Peraturan Pertanahan"@id ;
+    ex:search_terms "hukum agraria",
+        "pendaftaran tanah",
+        "peraturan pertanahan",
+        "undang-undang pokok agraria",
+        "uupa" ;
+    rdfs:comment "Peraturan yang mengatur tanah/agraria, misalnya UU Pokok Agraria dan peraturan pendaftaran tanah. Dapat dipakai bersamaan dengan UndangUndang/PeraturanPemerintah/PeraturanMenteri."@id ;
+    rdfs:subClassOf ex:PeraturanPerundangan .
+
+ex:PutusanPidana a owl:Class ;
+    rdfs:label "Putusan Pidana"@id ;
+    ex:search_terms "perkara pidana",
+        "putusan pidana" ;
+    rdfs:subClassOf ex:Putusan .
+
+ex:melibatkanPihak a owl:ObjectProperty ;
+    rdfs:label "melibatkan pihak"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:PihakBerperkara .
+
+ex:nama a owl:DatatypeProperty ;
+    rdfs:label "nama"@id ;
+    rdfs:range xsd:string .
+
+ex:DokumenHukum a owl:Class ;
+    rdfs:label "Dokumen Hukum"@id ;
+    rdfs:comment "Kelas induk dokumen hukum: putusan, peraturan perundang-undangan, dan sertifikat tanah."@id ;
+    rdfs:subClassOf ex:EntitasHukum .
+
+ex:PasalPertanahan a owl:Class ;
+    rdfs:label "Pasal Pertanahan"@id ;
+    rdfs:comment "Pasal yang terdapat dalam peraturan pertanahan. Keanggotaan disimpulkan reasoner."@id ;
+    rdfs:subClassOf ex:Pasal .
+
+ex:PenegakHukum a owl:Class ;
+    rdfs:label "Penegak Hukum"@id ;
+    rdfs:subClassOf ex:Orang .
+
+ex:PutusanPertanahan a owl:Class ;
+    rdfs:label "Putusan Pertanahan"@id ;
+    ex:search_terms "putusan agraria",
+        "putusan pertanahan",
+        "putusan sengketa tanah",
+        "putusan tanah" ;
+    rdfs:comment "Putusan yang perkaranya berkaitan dengan tanah. Keanggotaannya disimpulkan oleh reasoner (lihat bagian 6), tidak diisi manual."@id ;
+    rdfs:subClassOf ex:Putusan .
+
+ex:SertifikatTanah a owl:Class ;
+    rdfs:label "Sertifikat Tanah"@id ;
+    ex:search_terms "bukti hak",
+        "bukti kepemilikan tanah",
+        "sertifikat",
+        "sertifikat tanah",
+        "sertipikat" ;
+    rdfs:subClassOf ex:DokumenHukum .
+
+ex:Lembaga a owl:Class ;
+    rdfs:label "Lembaga"@id ;
+    rdfs:comment "Lembaga atau instansi yang terlibat dalam proses hukum pertanahan."@id ;
+    rdfs:subClassOf ex:EntitasHukum .
+
+ex:PihakBerperkara a owl:Class ;
+    rdfs:label "Pihak Berperkara"@id ;
+    ex:search_terms "para pihak",
+        "pihak berperkara" ;
+    rdfs:subClassOf ex:Orang .
+
+ex:merujukPasal a owl:ObjectProperty ;
+    rdfs:label "merujuk pasal"@id ;
+    rdfs:domain ex:Putusan ;
+    rdfs:range ex:Pasal .
+
+<urn:swrl:var#a> a swrl:Variable .
+
+ex:Orang a owl:Class ;
+    rdfs:label "Orang"@id ;
+    rdfs:comment "Orang perseorangan yang disebut dalam dokumen hukum."@id ;
+    rdfs:subClassOf ex:EntitasHukum .
+
+ex:Pengadilan a owl:Class ;
+    rdfs:label "Pengadilan"@id ;
+    ex:search_terms "mahkamah",
+        "pengadilan",
+        "peradilan" ;
+    rdfs:subClassOf ex:Lembaga .
+
+ex:PerkaraPertanahan a owl:Class ;
+    rdfs:label "Perkara Pertanahan"@id ;
+    ex:search_terms "kasus pertanahan",
+        "perkara tanah",
+        "sengketa tanah" ;
+    rdfs:comment "Perkara yang menyangkut tanah. Keanggotaan disimpulkan reasoner."@id ;
+    rdfs:subClassOf ex:Perkara .
+
+<urn:swrl:var#d> a swrl:Variable .
+
+ex:HakAtasTanah a owl:Class ;
+    rdfs:label "Hak atas Tanah"@id ;
+    ex:search_terms "hak atas tanah",
+        "status hak" ;
+    rdfs:comment "Jenis hak atas tanah menurut hukum agraria."@id ;
+    rdfs:subClassOf ex:EntitasHukum .
+
+<urn:swrl:var#p> a swrl:Variable .
+
+ex:Wilayah a owl:Class ;
+    rdfs:label "Wilayah"@id ;
+    rdfs:comment "Satuan wilayah administratif. Kandidat penautan owl:sameAs ke Wikidata/DBpedia pada Tahap 3."@id ;
+    rdfs:subClassOf ex:EntitasHukum .
+
+ex:EntitasHukum a owl:Class ;
+    rdfs:label "Entitas Hukum"@id ;
+    rdfs:comment "Akar tunggal taksonomi. Seluruh kelas domain pertanahan adalah turunan kelas ini. Sepuluh cabang utamanya saling disjoint (lihat bagian 5)."@id .
+
+ex:ObjekTanah a owl:Class ;
+    rdfs:label "Objek Tanah"@id ;
+    ex:search_terms "bidang tanah",
+        "lahan",
+        "objek sengketa",
+        "persil",
+        "tanah" ;
+    rdfs:comment "Bidang tanah yang menjadi objek perkara."@id ;
+    rdfs:subClassOf ex:EntitasHukum .
+
+ex:PeraturanPerundangan a owl:Class ;
+    rdfs:label "Peraturan Perundang-undangan"@id ;
+    ex:search_terms "peraturan",
+        "perundang-undangan",
+        "regulasi",
+        "undang-undang" ;
+    rdfs:subClassOf ex:DokumenHukum .
+
+ex:JenisSengketaTanah a owl:Class ;
+    rdfs:label "Jenis Sengketa Tanah"@id ;
+    rdfs:comment "Taksonomi jenis masalah hukum pertanahan. Dipakai asisten AI untuk mengklasifikasikan pertanyaan pengguna."@id ;
+    rdfs:subClassOf ex:EntitasHukum .
+
+ex:Pasal a owl:Class ;
+    rdfs:label "Pasal"@id ;
+    ex:search_terms "ayat",
+        "ketentuan pasal",
+        "melanggar pasal",
+        "pasal" ;
+    rdfs:comment "Pasal atau ketentuan dalam suatu peraturan yang dirujuk putusan (dakwaan, tuntutan, pertimbangan)."@id ;
+    rdfs:subClassOf ex:EntitasHukum .
+
+ex:Perkara a owl:Class ;
+    rdfs:label "Perkara"@id ;
+    ex:search_terms "kasus",
+        "perkara",
+        "sengketa" ;
+    rdfs:comment "Perkara hukum yang diperiksa pengadilan. Satu perkara diputus oleh satu atau lebih putusan (tingkat pertama, banding, kasasi)."@id ;
+    rdfs:subClassOf ex:EntitasHukum .
+
+ex:BagianPutusan a owl:Class ;
+    rdfs:label "Bagian Putusan"@id ;
+    rdfs:comment "Satu bagian struktural dari putusan. Dipakai sebagai unit potongan teks untuk GraphRAG dan semantic search."@id ;
+    rdfs:subClassOf ex:EntitasHukum .
+
+ex:Putusan a owl:Class ;
+    rdfs:label "Putusan"@id ;
+    ex:search_terms "keputusan pengadilan",
+        "putusan",
+        "putusan mahkamah agung",
+        "putusan pengadilan",
+        "vonis" ;
+    rdfs:comment "Putusan pengadilan. Satu baris dataset ID_Supreme_Court_Parquet (kolom id) menjadi satu individu Putusan."@id ;
+    rdfs:subClassOf ex:DokumenHukum .
+
+[] a swrl:Imp ;
+    rdfs:label "Rule 5 - Putusan dari pasal pertanahan"@id ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl:var#d> ;
+                swrl:classPredicate ex:Putusan ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 <urn:swrl:var#d> ;
+                swrl:argument2 <urn:swrl:var#a> ;
+                swrl:propertyPredicate ex:merujukPasal ] [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl:var#a> ;
+                swrl:classPredicate ex:PasalPertanahan ] ) ;
+    swrl:head ( [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl:var#d> ;
+                swrl:classPredicate ex:PutusanPertanahan ] ) .
+
+[] a swrl:Imp ;
+    rdfs:label "Rule 2 - Perkara dari objek tanah"@id ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl:var#p> ;
+                swrl:classPredicate ex:Perkara ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 <urn:swrl:var#p> ;
+                swrl:argument2 <urn:swrl:var#o> ;
+                swrl:propertyPredicate ex:objekSengketa ] [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl:var#o> ;
+                swrl:classPredicate ex:ObjekTanah ] ) ;
+    swrl:head ( [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl:var#p> ;
+                swrl:classPredicate ex:PerkaraPertanahan ] ) .
+
+[] a swrl:Imp ;
+    rdfs:label "Rule 4 - Pasal dari peraturan pertanahan"@id ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl:var#a> ;
+                swrl:classPredicate ex:Pasal ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 <urn:swrl:var#a> ;
+                swrl:argument2 <urn:swrl:var#r> ;
+                swrl:propertyPredicate ex:terdapatDalam ] [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl:var#r> ;
+                swrl:classPredicate ex:PeraturanPertanahan ] ) ;
+    swrl:head ( [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl:var#a> ;
+                swrl:classPredicate ex:PasalPertanahan ] ) .
+
+[] a swrl:Imp ;
+    rdfs:label "Rule 3 - Putusan dari perkara pertanahan"@id ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl:var#d> ;
+                swrl:classPredicate ex:Putusan ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 <urn:swrl:var#d> ;
+                swrl:argument2 <urn:swrl:var#p> ;
+                swrl:propertyPredicate ex:memutusPerkara ] [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl:var#p> ;
+                swrl:classPredicate ex:PerkaraPertanahan ] ) ;
+    swrl:head ( [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl:var#d> ;
+                swrl:classPredicate ex:PutusanPertanahan ] ) .
+
+[] a swrl:Imp ;
+    rdfs:label "Rule 1 - Perkara dari jenis sengketa"@id ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl:var#p> ;
+                swrl:classPredicate ex:Perkara ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 <urn:swrl:var#p> ;
+                swrl:argument2 <urn:swrl:var#s> ;
+                swrl:propertyPredicate ex:berjenisSengketa ] [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl:var#s> ;
+                swrl:classPredicate ex:JenisSengketaTanah ] ) ;
+    swrl:head ( [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl:var#p> ;
+                swrl:classPredicate ex:PerkaraPertanahan ] ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:DokumenHukum ex:BagianPutusan ex:Pasal ex:Orang ex:Lembaga ex:Wilayah ex:ObjekTanah ex:HakAtasTanah ex:Perkara ex:JenisSengketaTanah ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:Putusan ex:PeraturanPerundangan ex:SertifikatTanah ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:PutusanPidana ex:PutusanPerdata ex:PutusanTataUsahaNegara ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:PutusanPidanaUmum ex:PutusanPidanaKhusus ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:PerkaraPidana ex:PerkaraPerdata ex:PerkaraTUN ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:PengadilanNegeri ex:PengadilanTinggi ex:MahkamahAgung ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:HakMilik ex:HakGunaUsaha ex:HakGunaBangunan ex:HakPakai ex:HakPengelolaan ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:Provinsi ex:KabupatenKota ) .
+
+[] a owl:Class ;
+    rdfs:subClassOf ex:PerkaraPertanahan ;
+    owl:intersectionOf ( ex:Perkara [ a owl:Restriction ;
+                owl:onProperty ex:berjenisSengketa ;
+                owl:someValuesFrom ex:JenisSengketaTanah ] ) .
+
+[] a owl:Class ;
+    rdfs:subClassOf ex:PerkaraPertanahan ;
+    owl:intersectionOf ( ex:Perkara [ a owl:Restriction ;
+                owl:onProperty ex:objekSengketa ;
+                owl:someValuesFrom ex:ObjekTanah ] ) .
+
+[] a owl:Class ;
+    rdfs:subClassOf ex:PasalPertanahan ;
+    owl:intersectionOf ( ex:Pasal [ a owl:Restriction ;
+                owl:onProperty ex:terdapatDalam ;
+                owl:someValuesFrom ex:PeraturanPertanahan ] ) .
+
+[] a owl:Class ;
+    rdfs:subClassOf ex:PutusanPertanahan ;
+    owl:intersectionOf ( ex:Putusan [ a owl:Restriction ;
+                owl:onProperty ex:memutusPerkara ;
+                owl:someValuesFrom ex:PerkaraPertanahan ] ) .
+
+[] a owl:Class ;
+    rdfs:subClassOf ex:PutusanPertanahan ;
+    owl:intersectionOf ( ex:Putusan [ a owl:Restriction ;
+                owl:onProperty ex:merujukPasal ;
+                owl:someValuesFrom ex:PasalPertanahan ] ) .
+
