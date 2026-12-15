@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asisten Hukum Pertanahan — GraphRAG & BI Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>⚖️ Asisten AI Bantuan Hukum Pertanahan</h1>
+    <p>GraphRAG · Semantic Search · Knowledge Graph (Tahap 5)</p>
+  </div>
+  <div class="toggle-wrap" title="Beralih antara fakta eksplisit saja dan fakta + hasil penalaran">
+    <span id="lblOff" class="tl on">Tanpa Reasoning</span>
+    <label class="switch"><input type="checkbox" id="reasoningToggle"><span class="slider"></span></label>
+    <span id="lblOn" class="tl">Dengan Reasoning</span>
+  </div>
+</header>
+
+<div class="statusbar" id="statusbar">Memeriksa koneksi Fuseki…</div>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="cari">🔎 Pencarian Cerdas (GraphRAG)</button>
+  <button class="tab" data-tab="dash">📊 Dashboard BI</button>
+  <button class="tab" data-tab="verif">✅ Verifikasi SPARQL (Q1–Q7)</button>
+</nav>
+
+<!-- ================= TAB 1 ================= -->
+<main id="tab-cari" class="tabpane active">
+  <section class="col-left">
+    <form id="formCari" class="card">
+      <label for="pertanyaan">Pertanyaan atau skenario kasus</label>
+      <textarea id="pertanyaan" rows="3" placeholder="Contoh: Sengketa kepemilikan tanah dengan sertifikat hak milik di Jakarta"></textarea>
+      <div class="row">
+        <label class="inline">Jumlah entitas
+          <select id="topk"><option>4</option><option selected>6</option><option>8</option><option>10</option></select>
+        </label>
+        <button type="submit" class="btn primary" id="btnCari">Cari &amp; Analisis</button>
+      </div>
+      <div id="chips" class="chips"></div>
+    </form>
+
+    <div id="hasil" class="hidden">
+      <div class="card">
+        <h3>Jawaban <span class="badge" id="badgeMode"></span></h3>
+        <div id="jawaban" class="answer"></div>
+        <div class="muted small" id="dijawabOleh"></div>
+        <div id="banding" class="banding"></div>
+      </div>
+      <div class="card" id="cardRek"><h3>Rekomendasi Cerdas</h3><div id="rekomendasi"></div>
+        <p class="muted small">Ringkasan berbasis fakta graf, bukan nasihat hukum. Konsultasikan dengan advokat/notaris.</p></div>
+      <div class="card"><h3>Entitas Relevan (SBERT)</h3><div id="seeds" class="seedlist"></div></div>
+      <div class="card"><h3>Fakta Graf <span class="muted small" id="jmlFakta"></span></h3>
+        <div class="muted small">Klik fakta untuk melihat alur penalarannya.</div><ul id="fakta" class="faktalist"></ul></div>
+    </div>
+  </section>
+
+  <section class="col-right">
+    <div class="card graphcard">
+      <div class="graphbar">
+        <h3>Interactive Knowledge Graph</h3>
+        <div class="legend">
+          <span><i class="ln solid"></i> eksplisit</span>
+          <span><i class="ln dash"></i> hasil penalaran</span>
+          <span><i class="dm"></i> kelas</span>
+        </div>
+        <div><button class="btn small" id="btnFit">Fit</button> <button class="btn small" id="btnPhys">Fisika: on</button></div>
+      </div>
+      <div id="graph"><div class="placeholder">Jalankan pencarian untuk menampilkan graf.<br><span class="muted small">Klik dua kali simpul untuk memperluas tetangganya.</span></div></div>
+      <div id="infobox" class="infobox hidden"></div>
+      <div id="legendGroups" class="groups"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= TAB 2 ================= -->
+<main id="tab-dash" class="tabpane">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="card"><h3>Instans per Kelas — eksplisit vs reasoning</h3><canvas id="chKelas"></canvas></div>
+    <div class="card"><h3>Frekuensi Relasi — eksplisit vs reasoning</h3><canvas id="chPred"></canvas></div>
+    <div class="card"><h3>Jenis Hak atas Tanah Teratas <span class="badge modebadge"></span></h3><canvas id="chHak"></canvas></div>
+    <div class="card"><h3>Wilayah dengan Entitas Terbanyak <span class="badge modebadge"></span></h3><canvas id="chWil"></canvas></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Status Kritis Hasil Penalaran <span class="badge modebadge"></span></h3><div id="statusKritis"></div></div>
+    <div class="card"><h3>Wawasan Eksekutif</h3><ul id="wawasan" class="insights"></ul></div>
+  </div>
+</main>
+
+<!-- ================= TAB 3 ================= -->
+<main id="tab-verif" class="tabpane">
+  <div class="card"><h3>Perbandingan Hasil Kueri SPARQL: Non-Reasoning vs Reasoning</h3>
+    <p class="muted small">Kueri dibaca dari <code>queries_verifikasi.rq</code> dan dijalankan di kedua endpoint Fuseki.</p>
+    <div id="verif"><button class="btn primary" id="btnVerif">Jalankan Q1–Q7</button></div></div>
+</main>
+
+<div id="explainModal" class="modal hidden"><div class="modal-box"><button class="close" id="closeModal">×</button><div id="explainBody"></div></div></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

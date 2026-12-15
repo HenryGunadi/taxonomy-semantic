@@ -1,0 +1,8 @@
+flask>=3.0
+SPARQLWrapper>=2.0
+rdflib>=7.0
+requests>=2.31
+numpy>=1.26
+scikit-learn>=1.4
+# SBERT (pencarian vektor utama). Besar (~2 GB dengan PyTorch). Tanpa ini aplikasi otomatis memakai TF-IDF cadangan.
+sentence-transformers>=3.0
